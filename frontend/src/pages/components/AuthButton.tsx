@@ -35,8 +35,8 @@ function AuthButton(){
         <div className="account">
         {user.picture && (
             <img src={user.picture} alt="" width={32} height={32} referrerPolicy="no-referrer" />)}
-        <span>{user.name}</span>
-        <button onClick={signOut}>Sign out</button>
+        <span className="account-name">{user.name}</span>
+        <button className="signout-btn" onClick={signOut}>Sign out</button>
         </div>
     );
 }

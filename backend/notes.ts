@@ -63,3 +63,13 @@ notesRouter.patch("/api/notes/:id", async (req, res) => {
 
   res.json(data);
 });
+
+// Delete a note (moves it to the Drive trash so it can be recovered)
+notesRouter.delete("/api/notes/:id", async (req, res) => {
+  const drive = google.drive({ version: "v3", auth: res.locals.google });
+  await drive.files.update({
+    fileId: req.params.id,
+    requestBody: { trashed: true },
+  });
+  res.json({ ok: true });
+});

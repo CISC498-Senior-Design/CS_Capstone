@@ -27,4 +27,7 @@ export const api = {
       method: "PATCH",
       body: JSON.stringify(changes),
     }),
+
+    deleteNote: (id: string) =>
+    request<{ ok: boolean }>(`/api/notes/${id}`, { method: "DELETE" }),
 };

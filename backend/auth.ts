@@ -80,7 +80,7 @@ authRouter.get("/auth/google/callback", async (req, res) => {
     }; //sets session user info
     delete req.session.oauthState;
 
-    res.redirect("/");
+    res.redirect("/notes");
 });
 
 // Who's signed in?
