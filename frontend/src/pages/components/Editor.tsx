@@ -77,23 +77,29 @@ export function Editor({noteId, onSaved}: EditorProps){
     if (loading) return <div className="editor">Loading…</div>;
 
     return <div className="editor">
-        <input
-            className="editor-title"
-            value={title}
-            placeholder="Untitled note"
-            onChange={(e) => {
-            setTitle(e.target.value);
-            scheduleSave(e.target.value, content);
-            }}
-        />
-        <p className="editor-status">{statusText[status]}</p>
-        <textarea
-            className="editor-body"
-            value={content}
-            onChange={(e) => {
-            setContent(e.target.value);
-            scheduleSave(title, e.target.value);
-            }}
-        />
+        <div className="editor-inner">
+            <p className="editor-eyebrow">
+                <span className={`status-dot ${status}`} />
+                {statusText[status] || "Note"}
+            </p>
+            <input
+                className="editor-title"
+                value={title}
+                placeholder="Untitled note"
+                onChange={(e) => {
+                setTitle(e.target.value);
+                scheduleSave(e.target.value, content);
+                }}
+            />
+            <textarea
+                className="editor-body"
+                value={content}
+                placeholder="Start writing…"
+                onChange={(e) => {
+                setContent(e.target.value);
+                scheduleSave(title, e.target.value);
+                }}
+            />
+        </div>
     </div>
 }

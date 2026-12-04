@@ -1,28 +1,34 @@
 import { useState } from "react";
-import { Link } from "react-router";
+import { NavLink } from "react-router";
 import { AudioModal } from "./ModalAudioDragIn";
 import AuthButton from "./AuthButton";
+import { Headphones } from "./Icons";
 import "./Components.css";
 
-function Topbar(){
+function Topbar({ showRecord = false }: { showRecord?: boolean }){
     const [audioOpen, setAudioOpen] = useState(false);
     return (
     <div className="topbar">
-        <nav>
-            <Link to="/">To Main</Link> | <Link to="/about">To About</Link> 
+         <nav className="topnav">
+            <NavLink to="/" end>Home</NavLink>
+            <NavLink to="/notes">Notes</NavLink>
+            <NavLink to="/about">About</NavLink>
         </nav>
-        <button className="record-btn" onClick={() => {setAudioOpen(true)}}>
-            🎧 Record
-        </button>
+        <div className="topbar-actions">
+            {showRecord && (
+                <button className="record-btn" onClick={() => {setAudioOpen(true)}}>
+                    <Headphones /> Record
+                </button>
+            )}
+            <AuthButton></AuthButton>
+   </div>
         <AudioModal
             open={audioOpen}
             onClose={() => setAudioOpen(false)}
             onStartRecording={() => {
             setAudioOpen(false);
-                //placeholder
             }}
         />
-    <AuthButton></AuthButton>
     </div>)
 }
 
